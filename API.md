@@ -47,7 +47,7 @@ paths:
               name:
                 type: string
               hierarchy:
-                type: string
+                type: object
         400:
           description: Invalid Id
         404:
