@@ -6,6 +6,8 @@ To deploy with the system with Docker, you need to have a directory with the ```
 
 You have to set the external URL (including the http(s) protocol) that you intend to reach the system under in the ```host.env``` file. If you intend to use another port than the default ```8080``` you have to change the port mapping in the ```docker-compose.yml``` to [your port]:80. If you want to use a specific version of either backend or frontend, the ```docker-compose.yml``` is the place to go.
 
+If a new release of either frontend or backend was published, you have to pull the new image: ```docker pull tommartensen/arion-[backend|frontend]:[tag]``` and execute ```docker-compose up -d --no-deps --build [frontend|backend]```. This will update the image and restart the service with the new image.
+
 After configuring the files, simply run ```docker-compose up``` in the directory with the files. The containers will start running and are already linked. If you want to start in the detached mode, use the ```-d``` flag.
 
 ## Deploying with Docker, but without Docker Compose
