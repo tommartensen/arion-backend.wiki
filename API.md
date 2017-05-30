@@ -11,7 +11,7 @@ paths:
     get:
       description: Gets a JSON object with the event type hierarchy.
       responses:
-        '200':
+        200:
           description: Successful response
           schema:
             title: ArrayOfHierarcchies
@@ -35,7 +35,7 @@ paths:
           required: true
           type: integer
       responses:
-        '200':
+        200:
           description: Successful response
           schema:
             title: Hierarchy
@@ -50,9 +50,9 @@ paths:
                 type: string
               hierarchy:
                 type: object
-        '400':
+        400:
           description: Invalid Id
-        '404':
+        404:
           description: No hierarchy found for the specified id.
   /api/hierarchy/create:
     post:
@@ -75,7 +75,7 @@ paths:
       responses:
         '201':
           description: Successful creation
-        '400':
+        400:
           description: Bad request. Maybe missing parameter (value)
         '500':
           description: Other server error
@@ -91,7 +91,7 @@ paths:
           required: true
           type: integer
       responses:
-        '200':
+        200:
           description: Successful response
           schema:
             title: Queries
@@ -104,16 +104,18 @@ paths:
                   type: integer
                 query:
                   type: string
-                eqmn_representation:
+                eqmnRepresentation:
                   type: object
-                output_type:
+                outputType:
                   type: object
                   properties:
                     id:
                       type: integer
                     name:
                       type: string
-                inserting_types:
+                    isBasicEventType:
+                      type: boolean
+                feedingTypes:
                   type: array
                   items:
                     title: Inserting EventTypes
@@ -123,9 +125,11 @@ paths:
                         type: integer
                       name:
                         type: string
-        '400':
+                      isBasicEventType:
+                        type: boolean
+        400:
           description: Invalid Id
-        '404':
+        404:
           description: No hierarchy found for the specified id.
   '/api/event_type/esper/hierarchy/{hierarchyId}':
     get:
@@ -139,7 +143,7 @@ paths:
           required: true
           type: integer
       responses:
-        '200':
+        200:
           description: Successful response
           schema:
             title: EventTypes
@@ -152,10 +156,63 @@ paths:
                   type: integer
                 name:
                   type: string
-        '400':
+                isBasicEventType:
+                  type: boolean
+        400:
           description: Invalid Id
-        '404':
+        404:
           description: No hierarchy found for the specified id.
+          
+  '/api/query/esper/event_type/{eventTypeId}':
+    get:
+      description:
+        Gets a list of `Query` objects for a defined `EventType` object
+        defined by its id.
+      parameters:
+        - name: eventTypeId
+          in: path
+          description: Unique identifier for the `Query`
+          required: true
+          type: integer
+      responses:
+        200:
+          description: Successful response
+          schema:
+            title: Queries
+            type: array
+            items:
+              title: Query
+              type: object
+              properties:
+                id:
+                  type: integer
+                query:
+                  type: string
+                eqmnRepresentation:
+                  type: object
+                outputType:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                feedingTypes:
+                  type: array
+                  items:
+                    title: Inserting EventTypes
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                      name:
+                        type: string
+              
+        400:
+          description: Invalid Id
+        404:
+          description: No hierarchy found for the specified id.
+          
   '/api/query/esper/{queryId}':
     get:
       description: Gets a single `Query` object defined by its id.
@@ -166,7 +223,7 @@ paths:
           required: true
           type: integer
       responses:
-        '200':
+        200:
           description: Successful response
           schema:
             type: object
@@ -175,16 +232,16 @@ paths:
                 type: integer
               query:
                 type: string
-              eqmn_representation:
+              eqmnRepresentation:
                 type: object
-              output_type:
+              outputType:
                 type: object
                 properties:
                   id:
                     type: integer
                   name:
                     type: string
-              inserting_types:
+              feedingTypes:
                 type: array
                 items:
                   title: Inserting EventTypes
@@ -194,21 +251,21 @@ paths:
                       type: integer
                     name:
                       type: string
-        '400':
+        400:
           description: Invalid Id
-        '404':
+        404:
           description: No query found for the specified id.
-  '/api/event_type/esper/{event_type_id}':
+  '/api/event_type/esper/{eventTypeId}':
     get:
       description: Gets a single `EventType` object defined by its id.
       parameters:
-        - name: event_type_id
+        - name: eventTypeId
           in: path
           description: Unique identifier for the `EventType`.
           required: true
           type: integer
       responses:
-        '200':
+        200:
           description: Successful response
           schema:
             title: EventType
@@ -218,13 +275,13 @@ paths:
                 type: integer
               name:
                 type: string
-              feeding_queries:
+              feedingQueries:
                 type: array
                 items:
                   title: Feeding `Queries`
                   type: integer
-        '400':
+        400:
           description: Invalid Id
-        '404':
+        404:
           description: No event type found for the specified id.
 ```
