@@ -73,15 +73,15 @@ paths:
                   title: EventQuery
                   type: string
       responses:
-        '201':
+        201:
           description: Successful creation
         400:
           description: Bad request. Maybe missing parameter (value)
-        '500':
+        500:
           description: Other server error
   '/api/query/esper/hierarchy/{hierarchyId}':
     get:
-      description: >-
+      description:
         Gets a list of `Query` objects for a defined `Hierarchy` object defined
         by its id.
       parameters:
