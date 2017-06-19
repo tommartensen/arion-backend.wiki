@@ -2,7 +2,7 @@
 
 ## Docker Compose
 
-To deploy with the system with Docker, you need to have a directory with the ```docker-compose.yml``` file from the repository and a subdirectory with the ```host.env``` and ```nginx.conf``` file. 
+To deploy with the system with Docker, you need to have a directory with the ```docker-compose.yml``` file from the repository and a subdirectory named ```utils``` with the ```host.env``` and ```nginx.conf``` file. 
 
 You have to set the external URL (including the http(s) protocol) that you intend to reach the system under in the ```host.env``` file. If you intend to use another port than the default ```8080``` you have to change the port mapping in the ```docker-compose.yml``` to [your port]:80. If you want to use a specific version of either backend or frontend, the ```docker-compose.yml``` is the place to go.
 
@@ -27,7 +27,7 @@ To run a Postgres server and create a database for the project in a Docker envir
 
 This will give you a running Postgres server on [DOCKER IP]:5432 with user: root and password: toor. You might want to change that.
 
-Then, in your ```local_settings.py``` add something like these lines:
+Then, in your ```local_settings.py``` add something like these lines or pipe these lines into the ```local_settings.py``` file in the ```docker-start.sh``` routine:
 
 ```python
 DATABASES = {
@@ -40,6 +40,4 @@ DATABASES = {
         'PORT': '5432',
     }
 }
-``` 
-
-and execute ```python manage.py migrate``` before your first start of the backend.
+```
